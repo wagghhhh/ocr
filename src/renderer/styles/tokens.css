@@ -1,0 +1,92 @@
+/* Design tokens. Spacing is a 4px scale; every control and row height is a multiple of 4px. */
+:root {
+  /* Windows fonts only: nothing is bundled or downloaded. */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "SimSun", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-lg: 17px;
+  --lh-xs: 20px;
+  --lh-base: 20px;
+  --lh-lg: 24px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  --gutter: 16px;
+  --titlebar-h: 48px;
+  --pane-header-h: 56px;
+  --control-h: 36px;
+  --row-h: 44px;
+  --label-w: 132px;
+
+  --accent: #0a84ff;
+  --accent-hover: #0071e3;
+  --accent-soft: rgba(10, 132, 255, 0.22);
+  --danger: #ff3b30;
+  --success: #30b158;
+  --warning: #ff9f0a;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --text-1: #1b2240;
+  --text-2: rgba(27, 34, 64, 0.68);
+  --text-3: rgba(27, 34, 64, 0.46);
+  --hairline: rgba(27, 34, 64, 0.09);
+  --glass-a: rgba(255, 255, 255, 0.6);
+  --glass-b: rgba(255, 255, 255, 0.34);
+  --glass-c: rgba(255, 255, 255, 0.46);
+  --rim-strong: rgba(255, 255, 255, 0.95);
+  --rim-weak: rgba(255, 255, 255, 0.18);
+  --shadow-rgb: 28, 40, 92;
+  --field-bg: rgba(255, 255, 255, 0.58);
+  --field-border: rgba(27, 34, 64, 0.12);
+  --btn-bg: rgba(255, 255, 255, 0.62);
+  --btn-border: rgba(27, 34, 64, 0.1);
+  --btn-hover: rgba(255, 255, 255, 0.88);
+  --seg-bg: rgba(27, 34, 64, 0.07);
+  --seg-thumb: rgba(255, 255, 255, 0.92);
+  --card-bg: rgba(255, 255, 255, 0.42);
+  --wall-a: #dbe7ff;
+  --wall-b: #ecebff;
+  --wall-c: #e2f5f1;
+  --blob-opacity: 0.78;
+}
+
+[data-theme="dark"] {
+  --text-1: #f2f5ff;
+  --text-2: rgba(242, 245, 255, 0.72);
+  --text-3: rgba(242, 245, 255, 0.48);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --glass-a: rgba(255, 255, 255, 0.14);
+  --glass-b: rgba(255, 255, 255, 0.07);
+  --glass-c: rgba(255, 255, 255, 0.1);
+  --rim-strong: rgba(255, 255, 255, 0.55);
+  --rim-weak: rgba(255, 255, 255, 0.06);
+  --shadow-rgb: 0, 0, 0;
+  --field-bg: rgba(255, 255, 255, 0.08);
+  --field-border: rgba(255, 255, 255, 0.14);
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-border: rgba(255, 255, 255, 0.12);
+  --btn-hover: rgba(255, 255, 255, 0.2);
+  --seg-bg: rgba(255, 255, 255, 0.08);
+  --seg-thumb: rgba(255, 255, 255, 0.2);
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --wall-a: #0d1330;
+  --wall-b: #171238;
+  --wall-c: #0c1f2c;
+  --blob-opacity: 0.5;
+}

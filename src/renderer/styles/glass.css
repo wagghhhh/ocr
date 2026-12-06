@@ -1,0 +1,91 @@
+/* Liquid-glass surfaces: blurred backdrop, tinted body, specular sheen, refractive rim. */
+
+.glass {
+  position: relative;
+  border-radius: var(--r-xl);
+  background: linear-gradient(140deg, var(--glass-a) 0%, var(--glass-b) 46%, var(--glass-c) 100%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  backdrop-filter: blur(36px) saturate(180%);
+  box-shadow:
+    0 24px 48px -12px rgba(var(--shadow-rgb), 0.2),
+    0 4px 12px rgba(var(--shadow-rgb), 0.06),
+    inset 0 1px 0 0 var(--rim-strong),
+    inset 0 -1px 0 0 var(--rim-weak);
+}
+
+/* Sheen that follows the pointer. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(520px circle at var(--mx, 22%) var(--my, 0%), rgba(255, 255, 255, 0.3), transparent 62%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.12) 100%);
+}
+
+/* 1px rim that is bright where light would hit the edge. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--rim-strong) 0%, var(--rim-weak) 34%, var(--rim-weak) 66%, var(--rim-strong) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glass-pill {
+  border-radius: var(--r-pill);
+  background: linear-gradient(140deg, var(--glass-a), var(--glass-b));
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    0 10px 24px -8px rgba(var(--shadow-rgb), 0.28),
+    inset 0 1px 0 0 var(--rim-strong),
+    inset 0 0 0 1px var(--rim-weak);
+}
+
+/* Wallpaper: the thing the glass refracts. */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--wall-a) 0%, var(--wall-b) 48%, var(--wall-c) 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: var(--blob-opacity);
+  will-change: transform;
+  animation: sw-drift 28s ease-in-out infinite alternate;
+}
+
+.blob-a { width: 46vw; height: 46vw; left: -8vw; top: -14vw; background: #7fb4ff; }
+.blob-b { width: 40vw; height: 40vw; right: -6vw; top: 6vh; background: #c3a6ff; animation-delay: -7s; }
+.blob-c { width: 44vw; height: 44vw; left: 20vw; bottom: -20vw; background: #8fe3d0; animation-delay: -13s; }
+.blob-d { width: 28vw; height: 28vw; right: 14vw; bottom: 4vh; background: #ffc9a3; animation-delay: -19s; }
+
+@keyframes sw-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3vw, 2vh, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}
+
+[data-motion="reduced"] .blob { animation: none; }
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
