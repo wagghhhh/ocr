@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>ScreenWord 截图</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/glass.css">
+  <link rel="stylesheet" href="styles/overlay.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <img class="frame" id="frame" alt="">
+    <div class="selection" id="selection" hidden>
+      <i class="handle handle-tl"></i><i class="handle handle-tr"></i>
+      <i class="handle handle-bl"></i><i class="handle handle-br"></i>
+    </div>
+    <div class="size-badge glass-pill" id="size-badge" hidden></div>
+    <div class="hint glass-pill" id="hint">
+      <span id="hint-text">拖动鼠标选择区域，松开即完成</span>
+      <span class="hint-sep"></span>
+      <span>Esc 取消</span>
+    </div>
+  </div>
+  <script src="js/overlay.js"></script>
+</body>
+</html>
