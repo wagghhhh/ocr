@@ -1,0 +1,22 @@
+{
+  "name": "screenword",
+  "version": "0.1.0",
+  "description": "快速截屏 / Windows 原生 OCR + 翻译桌面工具（Electron，液态玻璃界面）",
+  "main": "src/main/main.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:ui": "node scripts/run-test.js ui",
+    "test:drag": "node scripts/run-test.js drag",
+    "test:e2e": "node scripts/run-test.js e2e",
+    "worker:check": "node scripts/check-worker.js"
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}
