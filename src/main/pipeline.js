@@ -20,6 +20,7 @@ class Pipeline {
     this.history = options.history;
     this.tempDir = options.tempDir;
     this.emit = options.emit;
+    this.onHistoryChanged = options.onHistoryChanged || null;
   }
 
   /** PNG (base64) for API upload, shrunk so that uploads stay reasonable. */
@@ -97,6 +98,7 @@ class Pipeline {
   async run(input) {
     const job = await this._execute(this._newJob(input));
     this.history.add(job);
+    if (this.onHistoryChanged) this.onHistoryChanged();
     this.emit('job', job);
     return job;
   }
@@ -117,6 +119,7 @@ class Pipeline {
     if (!entry.imagePath || !fs.existsSync(entry.imagePath)) throw new Error('原图已不存在：' + (entry.imagePath || ''));
     const job = await this._execute(this._newJob({ id: entry.id, createdAt: entry.createdAt, imagePath: entry.imagePath, rect: entry.rect }));
     this.history.update(entry.id, job);
+    if (this.onHistoryChanged) this.onHistoryChanged();
     this.emit('job', job);
     return job;
   }

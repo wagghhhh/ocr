@@ -55,10 +55,12 @@ function registerIpc(ctx) {
   ipcMain.handle('history:list', () => history.list());
   ipcMain.handle('history:remove', (event, id) => {
     history.remove(id);
+    ctx.notify();
     return history.list();
   });
   ipcMain.handle('history:clear', () => {
     history.clear();
+    ctx.notify();
     return [];
   });
   ipcMain.handle('history:retry', (event, id) => pipeline.retry(id));

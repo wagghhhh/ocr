@@ -13,12 +13,37 @@ function ensureDir(dir) {
   return dir;
 }
 
-/** Write JSON atomically: a temp file in the same directory, then rename. */
+/** Block the current thread for a few milliseconds (used between rename retries). */
+function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+/**
+ * Write JSON atomically: a temp file in the same directory, then rename.
+ * On Windows the rename can fail with EPERM / EBUSY for a moment when an indexer or an
+ * antivirus scanner still holds one of the two files, so it is retried before giving up.
+ */
 function writeJsonAtomic(file, data) {
   ensureDir(path.dirname(file));
   const tmp = file + '.tmp-' + process.pid;
   fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', 'utf8');
-  fs.renameSync(tmp, file);
+  let lastError = null;
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    try {
+      fs.renameSync(tmp, file);
+      return;
+    } catch (err) {
+      lastError = err;
+      if (!['EPERM', 'EBUSY', 'EACCES'].includes(err.code)) break;
+      sleepSync(80);
+    }
+  }
+  try {
+    fs.rmSync(tmp, { force: true });
+  } catch (err) {
+    /* leave the temp file behind for inspection */
+  }
+  throw lastError;
 }
 
 function readJson(file, fallback) {

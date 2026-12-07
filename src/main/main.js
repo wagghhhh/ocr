@@ -164,6 +164,7 @@ function bootstrap() {
       history,
       tempDir,
       emit: (name, payload) => send(name, payload),
+      onHistoryChanged: () => send('state', snapshot()),
     });
     capture = new CaptureController({
       worker,
@@ -194,6 +195,7 @@ function bootstrap() {
       snapshot,
       applyConfig,
       closeMainWindow,
+      notify: () => send('state', snapshot()),
     });
     registerHotkeys();
     rebuildTray = buildTray();

@@ -53,7 +53,10 @@
           }, 3000);
           return;
         }
-        window.sw.history.clear().then(() => ctx.refresh());
+        window.sw.history.clear().then((list) => {
+          ctx.snapshot.history = list || [];
+          ctx.refresh();
+        });
       });
       body.append(list, h('div', { class: 'form-footer' }, h('span', { class: 'form-status', text: '共 ' + items.length + ' 条' }), h('span', { class: 'actions-end' }, clear)));
       return body;

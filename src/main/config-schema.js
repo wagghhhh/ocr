@@ -65,6 +65,8 @@ function sanitizeValue(key, value, current) {
   }
   if (typeof current === 'boolean') return Boolean(value);
   if (typeof current === 'string') return typeof value === 'string' ? value.trim() : current;
+  // A key whose default is null (window.x / window.y) becomes a number after the first save and must keep updating.
+  if (typeof current === 'number') return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : current;
   if (current === null) return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : null;
   return current;
 }

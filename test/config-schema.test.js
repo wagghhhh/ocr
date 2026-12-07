@@ -30,6 +30,21 @@ test('numeric ranges are clamped and window position accepts whole pixels or nul
   assert.equal(config.window.maximized, true);
 });
 
+test('numeric values keep updating after a null default has become a number', () => {
+  const config = defaultConfig('C:\\Pictures');
+  mergeSection(config, { window: { x: 233, y: 108 } }, '');
+  assert.equal(config.window.x, 233);
+  assert.equal(config.window.y, 108);
+  mergeSection(config, { window: { x: 201, y: 120, width: 1180, height: 760 } }, '');
+  assert.equal(config.window.x, 201);
+  assert.equal(config.window.y, 120);
+  assert.equal(config.window.width, 1180);
+  assert.equal(config.window.height, 760);
+  mergeSection(config, { window: { x: 'nope', y: NaN } }, '');
+  assert.equal(config.window.x, 201);
+  assert.equal(config.window.y, 120);
+});
+
 test('valid values pass through unchanged', () => {
   const config = defaultConfig('C:\\Pictures');
   mergeSection(config, { translate: { engine: 'acp', targetLang: 'ja' }, ui: { theme: 'dark', font: 'KaiTi' } }, '');
