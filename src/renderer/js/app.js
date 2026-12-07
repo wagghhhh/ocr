@@ -138,7 +138,17 @@
     const page = SW.pages[state.page];
     const old = els.subpage.querySelector('.pane-body');
     const scroll = keepScroll && old ? old.scrollTop : 0;
+    // A re-render right after saving must not wipe the status line of the same page.
+    const oldStatus = els.subpage.querySelector('.form-status');
+    const carried = oldStatus && oldStatus.textContent ? { className: oldStatus.className, text: oldStatus.textContent } : null;
     els.subpage.replaceChildren(page.render(pageContext()));
+    if (carried) {
+      const status = els.subpage.querySelector('.form-status');
+      if (status) {
+        status.className = carried.className;
+        status.textContent = carried.text;
+      }
+    }
     const body = els.subpage.querySelector('.pane-body');
     if (body) body.scrollTop = scroll;
     updateThumb();
@@ -150,6 +160,8 @@
     state.dirty = false;
     SW.closePickers();
     for (const tab of els.tabs.querySelectorAll('.tab')) tab.setAttribute('aria-selected', String(tab.dataset.id === id));
+    const oldStatus = els.subpage.querySelector('.form-status');
+    if (oldStatus) oldStatus.textContent = '';
     renderPage(false);
   }
 

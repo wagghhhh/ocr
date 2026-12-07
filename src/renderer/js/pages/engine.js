@@ -23,7 +23,9 @@
       };
       const dirty = () => ctx.setDirty(true);
       const bind = (key, parse) => (event) => {
-        form[key] = parse ? parse(event.target.value) : event.target.value;
+        // SW.input passes an input event; SW.picker and SW.combobox pass the value itself.
+        const raw = event && event.target ? event.target.value : event;
+        form[key] = parse ? parse(raw) : raw;
         dirty();
       };
 
